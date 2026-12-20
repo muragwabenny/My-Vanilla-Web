@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 48" fill="none" role="img" aria-label="CHAMA YANGU">
+  <rect x="2" y="4" width="40" height="40" rx="11" fill="#471405"/>
+  <path d="M14 29C14 22.9249 18.9249 18 25 18C27.95 18 30.63 19.16 32.6 21.05" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M30 27C30 30.866 26.866 34 23 34C19.134 34 16 30.866 16 27" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+  <circle cx="23" cy="24" r="3" fill="#FFFFFF"/>
+  <text x="54" y="25" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" font-weight="800" letter-spacing="1.6" fill="#471405">CHAMA YANGU</text>
+  <text x="54" y="39" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9.5" font-weight="600" letter-spacing="2.2" fill="#8B6A61">GROUP SAVINGS &amp; M-PESA</text>
+</svg>

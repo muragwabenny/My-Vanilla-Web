@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHAMA YANGU — My Dashboard</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <div id="cy-header"></div>
+
+  <main class="page-main">
+    <!-- Top Brown Overview Section -->
+    <section class="section-brown">
+      <div class="container">
+        <div class="page-header-row">
+          <div>
+            <span class="eyebrow eyebrow-on-brown" id="dash-chama-badge">MY DASHBOARD</span>
+            <h1 class="page-title" id="dash-greeting">Welcome to Your Financial Dashboard</h1>
+            <p class="muted-on-brown" id="dash-member-meta" style="margin:0;">Loading member profile...</p>
+          </div>
+          <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+            <button type="button" id="dash-pay-btn" class="btn btn-white">PAY WITH M-PESA</button>
+            <a id="dash-treasurer-btn" href="./treasurer.html" class="btn btn-primary" style="display:none;">Treasurer M-Pesa Panel</a>
+          </div>
+        </div>
+
+        <div id="dash-alert" class="alert" style="margin-bottom:1.25rem;"></div>
+
+        <!-- Four White Financial Cards -->
+        <div class="financial-grid" aria-label="Financial Overview">
+          <div>
+            <article class="fin-card">
+              <div class="fin-card-top">
+                <span class="fin-card-label">MY CONTRIBUTION</span>
+                <span class="fin-icon" aria-hidden="true">KES</span>
+              </div>
+              <div class="fin-card-value" id="card-contribution">KES 0</div>
+              <div class="fin-card-sub">Expected scheduled contribution</div>
+            </article>
+            <div style="margin-top:0.55rem;display:flex;align-items:center;justify-content:space-between;padding:0 0.25rem;">
+              <span style="font-size:0.82rem;font-weight:700;color:#FFFFFF;">Contribution Frequency:</span>
+              <span class="frequency-pill" id="card-frequency">Weekly</span>
+            </div>
+          </div>
+
+          <article class="fin-card">
+            <div class="fin-card-top">
+              <span class="fin-card-label">TOTAL SAVINGS</span>
+              <span class="fin-icon" aria-hidden="true">&#10003;</span>
+            </div>
+            <div class="fin-card-value" id="card-savings">KES 0</div>
+            <div class="fin-card-sub">Confirmed M-Pesa contributions &amp; savings</div>
+          </article>
+
+          <article class="fin-card">
+            <div class="fin-card-top">
+              <span class="fin-card-label">MY LOAN</span>
+              <span class="fin-icon" aria-hidden="true">LN</span>
+            </div>
+            <div class="fin-card-value" id="card-loan">KES 0</div>
+            <div class="fin-card-sub" id="card-loan-sub">Outstanding loan balance</div>
+          </article>
+
+          <article class="fin-card">
+            <div class="fin-card-top">
+              <span class="fin-card-label">LOAN INTEREST</span>
+              <span class="fin-icon" aria-hidden="true">%</span>
+            </div>
+            <div class="fin-card-value" id="card-interest">KES 0</div>
+            <div class="fin-card-sub" id="card-interest-sub">Accrued loan interest</div>
+          </article>
+        </div>
+
+        <!-- Prominent M-Pesa CTA Below Financial Overview -->
+        <div class="dashboard-cta-bar">
+          <div>
+            <h2 style="margin:0 0 0.2rem;font-size:1.2rem;color:#FFFFFF;">Ready to Top Up Your Chama Savings?</h2>
+            <p class="muted-on-brown" style="margin:0;font-size:0.92rem;">
+              Instant Safaricom M-Pesa STK Push directly to your phone. Your contribution balance updates automatically upon callback confirmation.
+            </p>
+          </div>
+          <button type="button" id="pay-contribution-now-btn" class="btn btn-primary btn-lg">
+            PAY YOUR CONTRIBUTION NOW
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Alternating White Section: M-Pesa Transaction History -->
+    <section class="section-white">
+      <div class="container">
+        <div class="page-header-row" style="margin-bottom:1.15rem;">
+          <div>
+            <span class="eyebrow eyebrow-on-white">Verified Payment Ledger</span>
+            <h2 style="margin:0.45rem 0 0.2rem;">M-PESA TRANSACTION HISTORY</h2>
+            <p class="muted-on-white" style="margin:0;font-size:0.92rem;">
+              Track all Safaricom M-Pesa transactions and download official payment receipts. Only confirmed Successful payments update your savings balance.
+            </p>
+          </div>
+          <button type="button" id="history-pay-btn" class="btn btn-primary">PAY WITH M-PESA</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Transaction Code</th>
+                <th>Date</th>
+                <th class="num">Amount</th>
+                <th>Status</th>
+                <th>Receipt</th>
+              </tr>
+            </thead>
+            <tbody id="mpesa-history-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Alternating Brown Section: Loan Details & M-Pesa Repayment -->
+    <section class="section-brown">
+      <div class="container">
+        <div class="card-white">
+          <div class="page-header-row" style="margin-bottom:1.25rem;">
+            <div>
+              <span class="eyebrow eyebrow-on-white" id="loan-id-pill">Loan Account</span>
+              <h2 style="margin:0.45rem 0 0.2rem;">My Chama Loan Details &amp; M-Pesa Repayment</h2>
+              <p class="muted-on-white" id="loan-rule-text" style="margin:0;font-size:0.9rem;"></p>
+            </div>
+            <button type="button" id="repay-loan-btn" class="btn btn-primary btn-lg">
+              REPAY LOAN WITH M-PESA
+            </button>
+          </div>
+
+          <div class="chama-meta-list" style="grid-template-columns:repeat(auto-fit, minmax(170px, 1fr));margin-bottom:1.35rem;">
+            <div class="chama-meta-item">
+              <small>Total Outstanding Balance</small>
+              <strong id="loan-total-outstanding">KES 0</strong>
+            </div>
+            <div class="chama-meta-item">
+              <small>Remaining Principal</small>
+              <strong id="loan-remaining-principal">KES 0</strong>
+            </div>
+            <div class="chama-meta-item">
+              <small>Outstanding Interest</small>
+              <strong id="loan-outstanding-interest">KES 0</strong>
+            </div>
+            <div class="chama-meta-item">
+              <small>Total Amount Repaid</small>
+              <strong id="loan-amount-repaid">KES 0</strong>
+            </div>
+            <div class="chama-meta-item">
+              <small>Loan Status</small>
+              <strong id="loan-status-text">Active</strong>
+            </div>
+          </div>
+
+          <h3 style="margin:0 0 0.75rem;font-size:1.08rem;">Loan Repayment History</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>M-Pesa Code</th>
+                  <th>Date &amp; Time</th>
+                  <th class="num">Interest Paid</th>
+                  <th class="num">Principal Paid</th>
+                  <th class="num">Total Repaid</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="loan-repayment-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="cy-footer"></div>
+
+  <script src="../JS/api.js"></script>
+  <script src="../JS/ui.js"></script>
+  <script src="../JS/dashboard.js"></script>
+</body>
+</html>

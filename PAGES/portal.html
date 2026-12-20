@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHAMA YANGU — Chama Portal</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <div id="cy-header"></div>
+
+  <main class="page-main">
+    <section class="section-brown">
+      <div class="container">
+        <div class="page-header-row">
+          <div>
+            <span class="eyebrow eyebrow-on-brown" id="portal-chama-code">CHAMA PORTAL</span>
+            <h1 class="page-title" id="portal-chama-name">Loading Chama Portal...</h1>
+            <p class="muted-on-brown" id="portal-chama-desc" style="margin:0;max-width:680px;"></p>
+          </div>
+          <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+            <button type="button" id="portal-pay-btn" class="btn btn-white">PAY WITH M-PESA</button>
+            <a href="./dashboard.html" class="btn btn-primary">My Dashboard</a>
+            <a id="portal-treasurer-link" href="./treasurer.html" class="btn btn-outline-white" style="display:none;">Treasurer M-Pesa Dashboard</a>
+          </div>
+        </div>
+
+        <div class="portal-tabs" role="tablist">
+          <button type="button" class="portal-tab active" data-tab="members">Chama Members</button>
+          <button type="button" class="portal-tab" data-tab="contributions">Recent Chama M-Pesa Contributions</button>
+        </div>
+
+        <div id="portal-alert" class="alert" style="margin-bottom:1rem;"></div>
+
+        <div class="card-white" id="portal-panel-members">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:1rem;">
+            <div>
+              <h2 style="margin:0;">Active Chama Member Roster</h2>
+              <p class="muted-on-white" style="margin:0.2rem 0 0;font-size:0.9rem;">Verified members and their confirmed savings standing.</p>
+            </div>
+            <span class="eyebrow eyebrow-on-white" id="portal-pool-pill">Total Pool: KES 0</span>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Member Name</th>
+                  <th>Membership No.</th>
+                  <th>Role</th>
+                  <th>Frequency</th>
+                  <th class="num">Total Savings</th>
+                </tr>
+              </thead>
+              <tbody id="portal-members-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card-white" id="portal-panel-contributions" style="display:none;">
+          <h2 style="margin:0 0 0.35rem;">Chama M-Pesa Ledger Feed</h2>
+          <p class="muted-on-white" style="margin:0 0 1rem;font-size:0.9rem;">Only callback-confirmed Successful payments count toward the Chama pool.</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Transaction Code</th>
+                  <th>Member</th>
+                  <th>Date</th>
+                  <th class="num">Amount</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="portal-tx-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="cy-footer"></div>
+
+  <script src="../JS/api.js"></script>
+  <script src="../JS/ui.js"></script>
+  <script src="../JS/portal.js"></script>
+</body>
+</html>

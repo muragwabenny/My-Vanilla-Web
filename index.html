@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHAMA YANGU — Register &amp; Join Your Chama</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="cy-header"></div>
+
+  <main class="page-main">
+    <section class="section-brown auth-hero">
+      <div class="container auth-grid">
+        <div class="auth-brand-banner">
+          <!-- <img src="./ASSETS/logo-white.svg" alt="CHAMA YANGU" style="height:54px;width:auto;" /> -->
+          <!-- <span class="eyebrow eyebrow-on-brown">Kenyan Chama FinTech &amp; M-Pesa Daraja</span> -->
+          <h1 class="auth-hero-title">Transparent Group Savings, Loans &amp; Instant M-Pesa Contributions.</h1>
+          <p class="muted-on-brown" style="margin:0;max-width:520px;font-size:1.02rem;">
+            Register your membership once, join a verified chama from our directory, and pay weekly or monthly contributions directly from your Safaricom M-Pesa phone.
+          </p>
+          <ul class="auth-trust-list">
+            <li>
+              <span class="trust-icon">1</span>
+              <div><strong>Zero PIN Exposure:</strong> M-Pesa STK Push triggers privately on your Safaricom handset.</div>
+            </li>
+            <li>
+              <span class="trust-icon">2</span>
+              <div><strong>Verified Ledger &amp; Receipts:</strong> Only callback-confirmed payments update your savings or loan balance.</div>
+            </li>
+            <li>
+              <span class="trust-icon">3</span>
+              <div><strong>Treasurer Audit Protection:</strong> Confirmed M-Pesa transaction codes and amounts cannot be altered.</div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card-white">
+          <span class="eyebrow eyebrow-on-white">Member Registration</span>
+          <h2 style="margin:0.55rem 0 0.25rem;font-size:1.55rem;">Create Your Chama Yangu Account</h2>
+          <p class="muted-on-white" style="margin:0 0 1.2rem;font-size:0.9rem;">
+            Already registered? <a href="./PAGES/login.html" style="color:#471405;font-weight:700;text-decoration:underline;">Log in to your dashboard</a>
+          </p>
+
+          <form id="register-form" class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="reg-fullname">Full Name</label>
+              <input id="reg-fullname" class="form-control" type="text" required placeholder="e.g., Wanjiku Mwangi" />
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="reg-email">Email Address</label>
+                <input id="reg-email" class="form-control" type="email" required placeholder="name@example.co.ke" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="reg-phone">Safaricom M-Pesa Phone</label>
+                <input id="reg-phone" class="form-control" type="tel" required placeholder="0712345678" />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="reg-chama">Select Chama</label>
+                <select id="reg-chama" class="form-control">
+                  <option value="CHM-1001">Umoja Prosperity Chama (Weekly · KES 2,000)</option>
+                  <option value="CHM-1002">Amani Women Investment Group (Monthly · KES 5,000)</option>
+                  <option value="CHM-1003">Harambee Youth Builders (Weekly · KES 1,000)</option>
+                  <option value="CHM-1004">Kilimanjaro Traders Circle (Monthly · KES 10,000)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="reg-role">Account Role</label>
+                <select id="reg-role" class="form-control">
+                  <option value="member">Chama Member</option>
+                  <option value="treasurer">Chama Treasurer</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="reg-password">Password</label>
+              <input id="reg-password" class="form-control" type="password" minlength="6" required placeholder="Minimum 6 characters" />
+            </div>
+
+            <div id="register-alert" class="alert"></div>
+
+            <button type="submit" id="register-submit" class="btn btn-primary btn-lg btn-block">
+              Sign Up &amp; Open My Dashboard
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-white">
+      <div class="container">
+        <div class="page-header-row" style="margin-bottom:1.25rem;">
+          <div>
+            <span class="eyebrow eyebrow-on-white">How M-Pesa STK Push Works</span>
+            <h2 style="margin:0.45rem 0 0;">Seamless, PIN-Private Kenyan Payments</h2>
+          </div>
+          <a class="btn btn-outline-brown" href="./PAGES/directory.html">Explore Chama Directory</a>
+        </div>
+        <div class="cards-grid-3">
+          <div class="card-white" style="box-shadow:none;border:1px solid rgba(71,20,5,0.12);">
+            <h3 style="margin-bottom:0.4rem;">1. Initiate With M-Pesa</h3>
+            <p class="muted-on-white" style="margin:0;">Click <strong>PAY WITH M-PESA</strong> from your dashboard or loan screen and confirm your Safaricom number and KES amount.</p>
+          </div>
+          <div class="card-white" style="box-shadow:none;border:1px solid rgba(71,20,5,0.12);">
+            <h3 style="margin-bottom:0.4rem;">2. Enter PIN on Phone</h3>
+            <p class="muted-on-white" style="margin:0;">Safaricom Daraja delivers an encrypted STK Push prompt directly to your phone. Your PIN is never entered on the website.</p>
+          </div>
+          <div class="card-white" style="box-shadow:none;border:1px solid rgba(71,20,5,0.12);">
+            <h3 style="margin-bottom:0.4rem;">3. Instant Verified Ledger</h3>
+            <p class="muted-on-white" style="margin:0;">Once Safaricom sends a verified callback, your savings or loan balance updates automatically with a downloadable receipt.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="cy-footer"></div>
+
+  <script src="./JS/api.js"></script>
+  <script src="./JS/ui.js"></script>
+  <script src="./JS/auth.js"></script>
+</body>
+</html>

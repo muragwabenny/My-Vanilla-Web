@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHAMA YANGU — Login</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <div id="cy-header"></div>
+
+  <main class="page-main section-brown" style="display:flex;align-items:center;">
+    <div class="container">
+      <div class="auth-centered">
+        <div style="text-align:center;margin-bottom:1.5rem;">
+          <img src="../ASSETS/logo-white.svg" alt="CHAMA YANGU" style="height:48px;margin:0 auto 0.75rem;" />
+          <p class="muted-on-brown" style="margin:0;">Sign in to manage your contributions, loans &amp; M-Pesa history.</p>
+        </div>
+
+        <div class="card-white">
+          <span class="eyebrow eyebrow-on-white">Member &amp; Treasurer Portal</span>
+          <h1 style="margin:0.55rem 0 0.25rem;font-size:1.55rem;">Welcome Back</h1>
+          <p class="muted-on-white" style="margin:0 0 1.2rem;font-size:0.9rem;">
+            New to Chama Yangu? <a href="../index.html" style="color:#471405;font-weight:700;text-decoration:underline;">Create an account</a>
+          </p>
+
+          <form id="login-form" class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="login-email">Email Address</label>
+              <input id="login-email" class="form-control" type="email" required placeholder="wanjiku@chamayangu.co.ke" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="login-password">Password</label>
+              <input id="login-password" class="form-control" type="password" required placeholder="Enter your password" />
+            </div>
+
+            <div id="login-alert" class="alert"></div>
+
+            <button type="submit" id="login-submit" class="btn btn-primary btn-lg btn-block">Sign In</button>
+          </form>
+
+          <div style="margin-top:1.25rem;padding-top:1.1rem;border-top:1px solid rgba(71,20,5,0.12);">
+            <div style="font-size:0.8rem;font-weight:700;color:#6F5149;margin-bottom:0.65rem;">Quick Demo Access (Seeded Accounts)</div>
+            <div class="form-row-2">
+              <button type="button" id="demo-member-btn" class="btn btn-outline-brown btn-sm">Demo Member (Wanjiku)</button>
+              <button type="button" id="demo-treasurer-btn" class="btn btn-outline-brown btn-sm">Demo Treasurer (Kamau)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="cy-footer"></div>
+
+  <script src="../JS/api.js"></script>
+  <script src="../JS/ui.js"></script>
+  <script src="../JS/auth.js"></script>
+</body>
+</html>

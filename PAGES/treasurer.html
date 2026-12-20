@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHAMA YANGU — Treasurer M-Pesa Management</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <div id="cy-header"></div>
+
+  <main class="page-main">
+    <section class="section-brown">
+      <div class="container">
+        <div class="page-header-row">
+          <div>
+            <span class="eyebrow eyebrow-on-brown">Authorized Treasurer Controls</span>
+            <h1 class="page-title">Treasurer M-Pesa Management Dashboard</h1>
+            <p class="muted-on-brown" id="tr-chama-subtitle" style="margin:0;">
+              Monitor M-Pesa collections, reconcile Safaricom callbacks, export reports, and record auditable adjustments.
+            </p>
+          </div>
+          <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+            <button type="button" id="tr-reconcile-btn" class="btn btn-white">Reconcile Payments</button>
+            <button type="button" id="tr-export-csv-btn" class="btn btn-primary">Download Financial Report (CSV)</button>
+          </div>
+        </div>
+
+        <div id="tr-alert" class="alert" style="margin-bottom:1.25rem;"></div>
+
+        <!-- Treasurer KPI Cards -->
+        <div class="financial-grid">
+          <article class="fin-card">
+            <div class="fin-card-top">
+              <span class="fin-card-label">CONFIRMED VOLUME</span>
+              <span class="fin-icon">KES</span>
+            </div>
+            <div class="fin-card-value" id="tr-sum-volume">KES 0</div>
+            <div class="fin-card-sub">Verified Successful M-Pesa inflows</div>
+          </article>
+          <article class="fin-card">
+            <div class="fin-card-top">
+              <span class="fin-card-label">SUCCESSFUL</span>
+              <span class="fin-icon">&#10003;</span>
+            </div>
+            <div class="fin-card-value" id="tr-sum-success">0</div>
+            <div class="fin-card-sub">Confirmed contributions &amp; repayments</div>
+          </article>
+          <article class="fin-card">
+            <div class="fin-card-top">
+              <span class="fin-card-label">PENDING</span>
+              <span class="fin-icon">&#8987;</span>
+            </div>
+            <div class="fin-card-value" id="tr-sum-pending">0</div>
+            <div class="fin-card-sub">Awaiting Safaricom callback</div>
+          </article>
+          <article class="fin-card">
+            <div class="fin-card-top">
+              <span class="fin-card-label">FAILED / CANCELLED</span>
+              <span class="fin-icon">!</span>
+            </div>
+            <div class="fin-card-value" id="tr-sum-failed">0</div>
+            <div class="fin-card-sub">Excluded from savings balances</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-white">
+      <div class="container">
+        <div class="page-header-row" style="margin-bottom:1rem;">
+          <div>
+            <span class="eyebrow eyebrow-on-white">Immutable M-Pesa Records</span>
+            <h2 style="margin:0.45rem 0 0.2rem;">Chama M-Pesa Transactions</h2>
+            <p class="muted-on-white" style="margin:0;font-size:0.9rem;">
+              Confirmed M-Pesa transaction codes and amounts are locked and cannot be edited manually. Use <strong>Record Adjustment</strong> for auditable corrections.
+            </p>
+          </div>
+        </div>
+
+        <div class="search-bar-white" style="border:1px solid rgba(71,20,5,0.14);box-shadow:none;">
+          <input id="tr-filter-code" type="search" placeholder="Search M-Pesa transaction code (e.g., QWE123456)..." />
+          <input id="tr-filter-member" type="search" placeholder="Filter by member name or membership no..." />
+          <input id="tr-filter-date" type="date" aria-label="Filter by date" />
+          <select id="tr-filter-status" aria-label="Filter by payment status">
+            <option value="all">All Statuses</option>
+            <option value="Successful">Successful</option>
+            <option value="Pending">Pending</option>
+            <option value="Failed">Failed</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+          <button type="button" id="tr-apply-filters" class="btn btn-primary">Apply Filters</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>M-Pesa Code</th>
+                <th>Member</th>
+                <th>Membership No.</th>
+                <th>Purpose</th>
+                <th>Phone</th>
+                <th>Date &amp; Time</th>
+                <th class="num">Amount</th>
+                <th>Status</th>
+                <th>Reconciled</th>
+                <th>Audit Action</th>
+              </tr>
+            </thead>
+            <tbody id="tr-tx-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-brown">
+      <div class="container">
+        <div class="card-white">
+          <span class="eyebrow eyebrow-on-white">Governance &amp; Compliance</span>
+          <h2 style="margin:0.45rem 0 0.25rem;">Auditable Financial Adjustments Log</h2>
+          <p class="muted-on-white" style="margin:0 0 1rem;font-size:0.9rem;">
+            Every manual financial correction is recorded here with the referenced M-Pesa transaction, adjustment delta, written justification, and authorizing treasurer.
+          </p>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Adjustment ID</th>
+                  <th>Ref. M-Pesa Code</th>
+                  <th>Member</th>
+                  <th>Type</th>
+                  <th class="num">Amount Delta</th>
+                  <th>Reason</th>
+                  <th>Recorded By</th>
+                  <th>Timestamp</th>
+                </tr>
+              </thead>
+              <tbody id="tr-adj-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Auditable Adjustment Modal -->
+  <div id="cy-adj-modal" class="modal-backdrop">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="cy-adj-title">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow eyebrow-on-white">Auditable Correction</span>
+          <h2 id="cy-adj-title" style="margin:0.45rem 0 0.2rem;font-size:1.3rem;">Record Financial Adjustment</h2>
+          <p class="muted-on-white" style="margin:0;font-size:0.86rem;">
+            Original M-Pesa code and amount remain locked. This creates a separate audit trail entry.
+          </p>
+        </div>
+        <button type="button" class="modal-close" id="cy-adj-close">&times;</button>
+      </div>
+
+      <form id="cy-adj-form" class="form-grid">
+        <input type="hidden" id="adj-tx-id" />
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label">Referenced M-Pesa Code</label>
+            <input id="adj-tx-code" class="form-control" type="text" readonly />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Member</label>
+            <input id="adj-tx-member" class="form-control" type="text" readonly />
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="adj-type">Adjustment Type</label>
+            <select id="adj-type" class="form-control">
+              <option value="credit_adjustment">Credit Member Savings (+ KES)</option>
+              <option value="debit_reversal">Debit / Ledger Correction (- KES)</option>
+              <option value="reconciliation_note">Audit Note Only (No Balance Change)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="adj-amount">Adjustment Amount (KES)</label>
+            <input id="adj-amount" class="form-control" type="number" min="0" step="1" required placeholder="e.g., 500" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="adj-reason">Audit Justification (Required)</label>
+          <textarea id="adj-reason" class="form-control" rows="3" minlength="8" required placeholder="Explain why this adjustment is required (e.g., member overpaid via paybill reference correction)..."></textarea>
+        </div>
+
+        <div id="adj-alert" class="alert"></div>
+        <button type="submit" id="adj-submit-btn" class="btn btn-primary btn-block">Commit Auditable Adjustment</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="cy-footer"></div>
+
+  <script src="../JS/api.js"></script>
+  <script src="../JS/ui.js"></script>
+  <script src="../JS/treasurer.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHAMA YANGU — Chama Directory</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <div id="cy-header"></div>
+
+  <main class="page-main section-brown">
+    <div class="container">
+      <div class="page-header-row">
+        <div>
+          <span class="eyebrow eyebrow-on-brown">Verified Kenyan Groups</span>
+          <h1 class="page-title">Chama Directory</h1>
+          <p class="muted-on-brown" style="margin:0;">Browse active savings circles, compare contribution schedules, and join directly with M-Pesa support.</p>
+        </div>
+        <a class="btn btn-white" href="./portal.html">Open My Chama Portal</a>
+      </div>
+
+      <div class="search-bar-white" role="search">
+        <input id="dir-search" type="search" placeholder="Search chamas by name, Chama number (e.g., CHM-1001), category, or town..." aria-label="Search Chamas" />
+        <select id="dir-frequency" aria-label="Filter by contribution frequency">
+          <option value="all">All Frequencies</option>
+          <option value="weekly">Weekly Contributions</option>
+          <option value="monthly">Monthly Contributions</option>
+        </select>
+        <button id="dir-search-btn" type="button" class="btn btn-primary">Search Directory</button>
+      </div>
+
+      <div id="dir-alert" class="alert" style="margin-bottom:1rem;"></div>
+      <div id="dir-grid" class="cards-grid-2"></div>
+    </div>
+  </main>
+
+  <div id="cy-footer"></div>
+
+  <script src="../JS/api.js"></script>
+  <script src="../JS/ui.js"></script>
+  <script src="../JS/directory.js"></script>
+</body>
+</html>
